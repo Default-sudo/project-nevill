@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Liverpool vs Man City - Derby War</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+body { background:#111; color:white; text-align:center; }
+header { background:linear-gradient(90deg,#dc2626 50%, #38bdf8 50%); padding:35px 15px; }
+header h1 { font-size:34px; text-shadow:2px 2px 0 #000; }
+header p { margin-top:8px; font-weight:bold; }
+.scoreboard { background:white; color:#111; max-width:600px; margin:20px auto; padding:20px; border-radius:20px; }
+.score { font-size:40px; font-weight:bold; margin:10px 0; }
+button { padding:13px 20px; border:none; border-radius:12px; font-weight:bold; font-size:16px; cursor:pointer; margin:5px; }
+.red { background:#dc2626; color:white; }
+.blue { background:#38bdf8; color:#111; }
+.yellow { background:#facc15; color:#111; }
+section { max-width:650px; margin:0 auto; padding:0 12px 30px; }
+.card { background:#1f2937; padding:20px; border-radius:18px; margin-bottom:14px; }
+#msg { font-size:19px; font-weight:bold; margin:12px 0; min-height:40px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔴 LIVERPOOL vs MAN CITY 🔵</h1>
+  <p>DERBY WAR! Who is the REAL Champion?</p>
+  <p>Phill Code - Liverpool Fan from Homa Bay 🇰🇪</p>
+</header>
+
+<div class="scoreboard">
+  <h2>🏆 LIVE SCORE</h2>
+  <div class="score"><span style="color:#dc2626;">LIVERPOOL</span> <span id="livScore">0</span> - <span id="cityScore">0</span> <span style="color:#38bdf8;">MAN CITY</span></div>
+  <p id="timer">⏱️ Minute: 1'</p>
+  <button class="red" onclick="playMinute()">▶️ Play Next Minute ⚽</button>
+  <button class="yellow" onclick="resetMatch()">🔄 Restart Match</button>
+  <div id="msg">Kick Off! YNWA! 🔴</div>
+</div>
+
+<section>
+  <div class="card">
+    <h2>🎮 Penalty Shootout - Beat Man City!</h2>
+    <p>You are Liverpool. Score 3 penalties to destroy City!</p>
+    <br>
+    <button class="red" onclick="penalty('left')">⬅️ Left</button>
+    <button class="yellow" onclick="penalty('middle')">⬆️ Middle</button>
+    <button class="red" onclick="penalty('right')">➡️ Right</button>
+    <div id="penMsg" style="margin-top:12px; font-weight:bold;">Take your penalty!</div>
+    <div id="penScore">Liverpool Penalties: 0 | Man City Saves: 0</div>
+  </div>
+
+  <div class="card">
+    <h2>😂 Roast Man City</h2>
+    <p id="roast">Press the button to roast City...</p>
+    <button class="red" onclick="newRoast()">Roast Man City 😂🔥</button>
+  </div>
+
+  <div class="card">
+    <h2>🧠 Derby Quiz</h2>
+    <p>Who has more fans in Kenya - Liverpool or Man City?</p>
+    <button class="red" style="width:100%;" onclick="quiz('liv')">A) Liverpool 🔴</button>
+    <button class="blue" style="width:100%; margin-top:8px;" onclick="quiz('city')">B) Man City 🔵</button>
+    <div id="quizMsg" style="margin-top:10px; font-weight:bold;"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔴 Why Liverpool Is Better</h2>
+    <p>❤️ YNWA - Best Anthem in the World<br>
+       🏟️ Anfield - Best Atmosphere<br>
+       👑 Salah - King of Egypt<br>
+       💰 Liverpool wins with HEART, not oil money!<br><br>
+       <b>Man City? They buy trophies, Liverpool EARN them! 😂</b>
+    </p>
+  </div>
+</section>
+
+<footer style="padding:20px; opacity:0.7;">© 2026 Phill Code | Liverpool Forever | YNWA 🔴</footer>
+
+<script>
+let liv = 0, city = 0, minute = 1, penGoals = 0, penSaves = 0;
+function playMinute() {
+  minute += 5;
+  if (minute > 90) { document.getElementById("msg").innerHTML = "🏆 FULL TIME! LIVERPOOL WINS! YNWA!"; return; }
+  document.getElementById("timer").innerHTML = "⏱️ Minute: " + minute + "'";
+  let r = Math.random();
+  if (r < 0.4) { liv++; document.getElementById("msg").innerHTML = "GOOOAL! 🔴 SALAH SCORES FOR LIVERPOOL! " + minute + "'"; }
+  else if (r < 0.55) { city++; document.getElementById("msg").innerHTML = "😤 Man City scored... but Liverpool will come back!"; }
+  else { document.getElementById("msg").innerHTML = "⚽ Chance for Liverpool... So close!"; }
+  document.getElementById("livScore").innerHTML = liv;
+  document.getElementById("cityScore").innerHTML = city;
+  if (liv >= 3) document.getElementById("msg").innerHTML = "🏆 LIVERPOOL DESTROYS MAN CITY! 3+ Goals!";
+}
+function resetMatch() {
+  liv = 0; city = 0; minute = 1;
+  document.getElementById("livScore").innerHTML = 0;
+  document.getElementById("cityScore").innerHTML = 0;
+  document.getElementById("timer").innerHTML = "⏱️ Minute: 1'";
+  document.getElementById("msg").innerHTML = "Kick Off! YNWA! 🔴";
+}
+function penalty(pick) {
+  let keeper = ['left','middle','right'][Math.floor(Math.random()*3)];
+  if (pick === keeper) { penSaves++; document.getElementById("penMsg").innerHTML = "😭 City keeper saved it!"; }
+  else { penGoals++; document.getElementById("penMsg").innerHTML = "GOOOAL! 🔴 Liverpool scores! City keeper went " + keeper; }
+  document.getElementById("penScore").innerHTML = "Liverpool Penalties: " + penGoals + " | Man City Saves: " + penSaves;
+  if (penGoals >= 3) document.getElementById("penMsg").innerHTML = "🏆 LIVERPOOL WINS THE SHOOTOUT! CITY DESTROYED!";
+}
+let roasts = [
+  "Man City fans? Where are they? Empty stadium! 😂🏟️",
+  "Man City has oil money, but no history! 😂💰",
+  "Even Man City's own fans don't know the players! 😂",
+  "Man City without Haaland = Homa Bay FC! 😂🐟",
+  "Liverpool has YNWA, City has... silence! 😂🔇",
+  "Man City bought the trophy, Liverpool earned it! 🔴"
+];
+function newRoast() { document.getElementById("roast").innerHTML = roasts[Math.floor(Math.random()*roasts.length)]; }
+function quiz(a) {
+  if (a === 'liv') document.getElementById("quizMsg").innerHTML = "✅ CORRECT! Liverpool has millions of fans in Kenya! YNWA!";
+  else document.getElementById("quizMsg").innerHTML = "❌ No way! Man City has like 3 fans in Kenya! 😂";
+}
+</script>
+
+</body>
+</html>
